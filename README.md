@@ -1,36 +1,30 @@
-# Acceptance explorer · Capital One
+# Capital One · Why did acceptance fall below 92%?
 
-**Explain a network dip before escalating it.** A network analyst can hold segment weights constant and see how much of an acceptance change remains.
+**Sr. Business Analyst, Global Payment Network**
 
-[Open the interactive concept](https://shalaka003.github.io/capital-one-network-mix/) · [One-page proposal](brief.pdf) · [Product reference](https://www.discoverglobalnetwork.com/solutions/enable-payments/accept-discover-network/)
+Segment A’s share of completed attempts fell from 80% to 20%. Did either segment get worse, or did the mix change?
 
-![Interactive preview of Acceptance explorer](preview.png)
+[Open the demo](https://shalaka003.github.io/capital-one-network-mix/) · [One-page brief](brief.pdf) · [Product context](https://www.discoverglobalnetwork.com/solutions/enable-payments/accept-discover-network/)
 
-## Try both paths
+![Network acceptance](preview.png)
 
-Start in **Network monitor · Two segments**. These examples use simulated records.
+## Try each scenario
 
-| Choose | Expected behavior |
-| --- | --- |
-| Reweight baseline | At the current mix the baseline is 83%. The apparent decline is fully explained by the mix change. |
-| Isolate segment change | A 5.2 percentage point gap remains after adjustment. Send the segment breakdown to partner analytics. |
+- **Mix shift** • The mix explains the drop. The new weights explain the nine-point decline. Neither segment’s rate changed.
+- **Rates also fall** • 5.2 points below baseline. Both rates fell. Send the segment evidence to partner analytics and investigate the cause.
 
-Open **Explore the model** to inspect the underlying scenarios. You can change inputs and replay the decision without affecting a real account.
+## The Ask
 
-## Design rationale
+Approve a seven-day reconciliation. Network Analytics would lead validation. Build approval stays separate.
 
-At 95% and 80% segment baselines, shifting from an 80/20 to a 20/80 mix takes the combined rate from 92% to 83% with no within-segment decline. Use unique completed attempts and report unresolved outcomes separately. This measure does not establish issuer fault.
+The baseline is 20% × 95% + 80% × 80%. A difference after adjustment calls for investigation and cannot establish fault.
 
-## Pilot and rollback
+Deduplicate mature attempts. Apply prior segment rates to current volumes. Report unresolved outcomes separately and check market and channel definitions.
 
-**Primary measure** · Acceptance gap at constant mix
+**Go / no-go** Escalate only when the adjusted shortfall exceeds one percentage point, cohorts match and outcomes reconcile. Suppress comparisons with missing evidence.
 
-Reconcile seven days of mature partner records by market and channel. Compare accepted attempts per completed attempt and monitor missing outcomes. Escalate a gap over one point with redacted examples. Suppress the comparison if segment definitions or reporting windows differ.
+**Outcome** Observed acceptance minus mix-adjusted acceptance
 
-## Run locally
+At Wells Fargo, I fixed an upstream reporting dependency and improved on-time delivery from 93% to 96%.
 
-Download the repository and open `index.html` in a browser. The preview and `sandbox.html` work without dependencies, accounts, API keys or a build step. Open the proposal from the preview to inspect the experiment design. Reload to reset local state.
-
-## Scope
-
-Independent product exploration by [Shalaka Deshpande](https://github.com/Shalaka003). The examples illustrate a hypothesis. They do not report company performance or imply an affiliation with Capital One. No production connections, transactions or live writes.
+Independent proposal by [Shalaka Deshpande](https://www.linkedin.com/in/shalaka3/). All examples and thresholds are illustrative. Open index.html locally. The [sandbox](sandbox.html) uses simulated inputs only.
